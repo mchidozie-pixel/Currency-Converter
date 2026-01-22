@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="currency-select">
+        <option value="" disabled selected>Select Currency</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="JPY">JPY</option>
+        <option value="GBP">GBP</option>
+        <option value="RWF">RWF</option>
+        <option value="RUB">RUB</option>
+        <option value="NAR">NAR</option>
+    </select>
+    <script>
+        // get the inputs
+        const currencySelect = document.getElementById('currency-select');
+
+        currencySelect.addEventListener('change', function() {
+            const selectedCurrency = currencySelect.value;
+            console.log('Selected currency:', selectedCurrency);
+        });
+    </script>
+    <input type="number" id="amount-input" placeholder="Enter amount">
+    <script>
+        const amountInput = document.getElementById('amount-input');
+
+        amountInput.addEventListener('input', function() {
+            const amount = amountInput.value;
+            console.log('Entered amount:', amount);
+        });
+        </script>
+        <select id="toCurrencySelect">
+        <option value="" disabled selected>Convert To</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="JPY">JPY</option>
+        <option value="GBP">GBP</option>
+        <option value="RWF">RWF</option>
+        <option value="RUB">RUB</option>
+        <option value="NAR">NAR</option>
+    </select>
+    <button id="convert-button">Convert</button>
+        <script>
+            // You can add more functionality here, such as converting currencies or validating input
+            // getting the elements 
+            const convertButton = document.getElementById('convert-button');
+            convertButton.addEventListener('click', function() {
+                const selectedCurrency = currencySelect.value;
+                const amount = amountInput.value;
+                const toCurrency = toCurrencySelect.value;
+                if (selectedCurrency && amount && toCurrency) {
+                    console.log(`Converting ${amount} to ${selectedCurrency}`);
+                    // Add conversion logic here
+                    //initialize currency conversion variables
+                    const conversionRates = {
+                        USD: 1,
+                        EUR: 0.89,
+                        JPY: 113.5,
+                        GBP: 0.75,
+                        RWF: 1000,
+                        RUB: 74.38,
+                        NAR: 15
+
+                    };
+                    const convertedAmount = amount * (conversionRates[toCurrency] / conversionRates[selectedCurrency]);
+                    console.log(`Converted Amount: ${convertedAmount.toFixed(2)} ${toCurrency}`);
+                } else {
+                    console.log('Please select a currency and enter an amount.');
+                }
+            });
+        </script>
+</body>
+</html>
